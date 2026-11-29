@@ -5,6 +5,7 @@ import com.danielamarjina.carinsurance.dto.response.InsurancePolicyIsValidRespon
 import com.danielamarjina.carinsurance.dto.response.InsurancePolicyResponse;
 import com.danielamarjina.carinsurance.entity.Car;
 import com.danielamarjina.carinsurance.entity.InsurancePolicy;
+import com.danielamarjina.carinsurance.enums.InsurancePackage;
 import com.danielamarjina.carinsurance.enums.InsurancePolicyStatus;
 import com.danielamarjina.carinsurance.exception.ActivePolicyNotFoundException;
 import com.danielamarjina.carinsurance.exception.CarNotFoundException;
@@ -31,7 +32,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -167,7 +167,7 @@ class InsurancePolicyServiceTest {
 
     @Test
     void getAllPolicies_shouldReturnFilteredPolicies_whenProviderIsProvided(){
-        String provider="Generali Group";
+        InsurancePackage insurancePackage=InsurancePackage.BASIC;
         InsurancePolicy insurancePolicy1=new InsurancePolicy();
         InsurancePolicy insurancePolicy2=new InsurancePolicy();
         List<InsurancePolicy> policies= List.of(
@@ -187,7 +187,7 @@ class InsurancePolicyServiceTest {
         when(insurancePolicyMapper.toResponse(insurancePolicy2))
                 .thenReturn(insurancePolicyResponse2);
 
-        Page<InsurancePolicyResponse> result=insurancePolicyService.getAllPolicies(provider,null,pageable);
+        Page<InsurancePolicyResponse> result=insurancePolicyService.getAllPolicies(insurancePackage,null,pageable);
         assertEquals(List.of(insurancePolicyResponse1,insurancePolicyResponse2),result.getContent());
         assertEquals(2,result.getTotalElements());
         verify(insurancePolicyRepository).findAll(ArgumentMatchers.<Specification<InsurancePolicy>>any(),
@@ -229,7 +229,7 @@ class InsurancePolicyServiceTest {
 
     @Test
     void getAllPolicies_shouldReturnFilteredPolicies_whenAllFiltersAreProvided(){
-        String provider="Generali Group";
+        InsurancePackage insurancePackage=InsurancePackage.BASIC;
         InsurancePolicyStatus insurancePolicyStatus=InsurancePolicyStatus.ACTIVE;
         InsurancePolicy insurancePolicy1=new InsurancePolicy();
         InsurancePolicy insurancePolicy2=new InsurancePolicy();
@@ -250,7 +250,7 @@ class InsurancePolicyServiceTest {
         when(insurancePolicyMapper.toResponse(insurancePolicy2))
                 .thenReturn(insurancePolicyResponse2);
 
-        Page<InsurancePolicyResponse> result=insurancePolicyService.getAllPolicies(provider,insurancePolicyStatus,pageable);
+        Page<InsurancePolicyResponse> result=insurancePolicyService.getAllPolicies(insurancePackage,insurancePolicyStatus,pageable);
         assertEquals(List.of(insurancePolicyResponse1,insurancePolicyResponse2),result.getContent());
         assertEquals(2,result.getTotalElements());
         verify(insurancePolicyRepository).findAll(ArgumentMatchers.<Specification<InsurancePolicy>>any(),
