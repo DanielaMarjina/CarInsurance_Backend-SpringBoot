@@ -4,6 +4,7 @@ import com.danielamarjina.carinsurance.dto.request.LoginRequest;
 import com.danielamarjina.carinsurance.dto.request.RegisterRequest;
 import com.danielamarjina.carinsurance.dto.response.LoginResponse;
 import com.danielamarjina.carinsurance.entity.User;
+import com.danielamarjina.carinsurance.exception.InvalidCredentialsException;
 import com.danielamarjina.carinsurance.exception.UserAlreadyExistsException;
 import com.danielamarjina.carinsurance.mapper.UserMapper;
 import com.danielamarjina.carinsurance.repository.UserRepository;
@@ -13,13 +14,14 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class AuthServiceTest {
@@ -141,20 +143,23 @@ class AuthServiceTest {
 
 
     @Test
-    void login_shouldPropagateException_whenAuthenticationFails() {
+    void login_shouldThrowInvalidCredentialsException_whenPasswordIsIncorrect() {
         LoginRequest request = new LoginRequest();
         request.setEmail("daniela@gmail.com");
         request.setPassword("wrongPassword");
 
         when(authenticationManager.authenticate(any()))
-                .thenThrow(new RuntimeException("Authentication failed"));
+                .thenThrow(new BadCredentialsException("Bad credentials"));
 
-        assertThrows(
-                RuntimeException.class,
+        InvalidCredentialsException exception = assertThrows(
+                InvalidCredentialsException.class,
                 () -> authService.login(request)
         );
 
-        verify(authenticationManager).authenticate(any());
+        assertEquals("Invalid email or password", exception.getMessage());
 
+        verify(authenticationManager).authenticate(any());
+        verify(jwtService, never()).generateToken(anyString());
     }
+
 }
