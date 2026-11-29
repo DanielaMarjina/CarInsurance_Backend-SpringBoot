@@ -4,6 +4,7 @@ import com.danielamarjina.carinsurance.dto.response.CarHistoryResponse;
 import com.danielamarjina.carinsurance.entity.Claim;
 import com.danielamarjina.carinsurance.entity.InsurancePolicy;
 import com.danielamarjina.carinsurance.enums.CarHistoryType;
+import com.danielamarjina.carinsurance.enums.InsurancePackage;
 import com.danielamarjina.carinsurance.enums.InsurancePolicyStatus;
 import com.danielamarjina.carinsurance.exception.CarNotFoundException;
 import com.danielamarjina.carinsurance.repository.CarRepository;
@@ -156,7 +157,7 @@ class CarHistoryServiceTest {
         oldPolicy.setId(UUID.randomUUID());
         oldPolicy.setStartDate(LocalDate.of(2025, 1, 1));
         oldPolicy.setEndDate(LocalDate.of(2025, 12, 31));
-        oldPolicy.setProvider("Allianz");
+        oldPolicy.setInsurancePackage(InsurancePackage.BASIC);
         oldPolicy.setPaidAmount(BigDecimal.valueOf(400));
         oldPolicy.setStatus(InsurancePolicyStatus.EXPIRED);
 
@@ -170,7 +171,7 @@ class CarHistoryServiceTest {
         recentPolicy.setId(UUID.randomUUID());
         recentPolicy.setStartDate(LocalDate.of(2026, 7, 1));
         recentPolicy.setEndDate(LocalDate.of(2027, 6, 30));
-        recentPolicy.setProvider("Generali Group");
+        recentPolicy.setInsurancePackage(InsurancePackage.BASIC);
         recentPolicy.setPaidAmount(BigDecimal.valueOf(500));
         recentPolicy.setStatus(InsurancePolicyStatus.ACTIVE);
 
@@ -233,7 +234,7 @@ class CarHistoryServiceTest {
         policy.setId(UUID.randomUUID());
         policy.setStartDate(LocalDate.of(2026, 1, 1));
         policy.setEndDate(LocalDate.of(2026, 12, 31));
-        policy.setProvider("Test Provider");
+        policy.setInsurancePackage(InsurancePackage.BASIC);
         policy.setPaidAmount(BigDecimal.valueOf(500));
         policy.setStatus(InsurancePolicyStatus.ACTIVE);
         return policy;
@@ -253,7 +254,7 @@ class CarHistoryServiceTest {
         policy.setId(UUID.randomUUID());
         policy.setStartDate(startDate);
         policy.setEndDate(startDate.plusYears(1));
-        policy.setProvider("Test Provider");
+        policy.setInsurancePackage(InsurancePackage.BASIC);
         policy.setPaidAmount(BigDecimal.valueOf(500));
         policy.setStatus(InsurancePolicyStatus.ACTIVE);
         return policy;

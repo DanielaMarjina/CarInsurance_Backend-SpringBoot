@@ -3,6 +3,7 @@ package com.danielamarjina.carinsurance.controller;
 import com.danielamarjina.carinsurance.dto.request.InsurancePolicyRequest;
 import com.danielamarjina.carinsurance.dto.response.InsurancePolicyIsValidResponse;
 import com.danielamarjina.carinsurance.dto.response.InsurancePolicyResponse;
+import com.danielamarjina.carinsurance.enums.InsurancePackage;
 import com.danielamarjina.carinsurance.enums.InsurancePolicyStatus;
 import com.danielamarjina.carinsurance.service.CustomUserDetailsService;
 import com.danielamarjina.carinsurance.service.InsurancePolicyService;
@@ -77,8 +78,8 @@ class InsurancePolicyControllerTest {
 
     @Test
     @WithMockUser(roles = "EMPLOYEE")
-    void getAllPolicies_shouldReturnPoliciesFilteredByProvider() throws Exception {
-        String provider="Insurance Group";
+    void getAllPolicies_shouldReturnPoliciesFilteredByInsurancePackage() throws Exception {
+        InsurancePackage insurancePackage=InsurancePackage.BASIC;
         List<InsurancePolicyResponse> insurancePolicyList=List.of(
                 new InsurancePolicyResponse(),
                 new InsurancePolicyResponse()
@@ -87,12 +88,12 @@ class InsurancePolicyControllerTest {
                 0, 10, Sort.by("status").ascending()
         );
         Page<InsurancePolicyResponse> policyResponsePage=new PageImpl<>(insurancePolicyList,pageable,insurancePolicyList.size());
-        when(insurancePolicyService.getAllPolicies(provider,null,pageable))
+        when(insurancePolicyService.getAllPolicies(insurancePackage,null,pageable))
                 .thenReturn(policyResponsePage);
         mockMvc.perform(get("/policies")
-                .param("provider",provider))
+                .param("insurancePackage",insurancePackage.name()))
                 .andExpect(status().isOk());
-        verify(insurancePolicyService).getAllPolicies(provider,null,pageable);
+        verify(insurancePolicyService).getAllPolicies(insurancePackage,null,pageable);
     }
 
     @Test
@@ -121,7 +122,7 @@ class InsurancePolicyControllerTest {
         InsurancePolicyResponse insurancePolicyResponse=new InsurancePolicyResponse();
         UUID carId=UUID.randomUUID();
         InsurancePolicyRequest insurancePolicyRequest=new InsurancePolicyRequest();
-        insurancePolicyRequest.setProvider("Allianz");
+        insurancePolicyRequest.setInsurancePackage(InsurancePackage.BASIC);
         insurancePolicyRequest.setStartDate(LocalDate.of(2026, 9, 1));
         insurancePolicyRequest.setEndDate(LocalDate.of(2027, 9, 1));
         insurancePolicyRequest.setPaidAmount(new BigDecimal("1250.50"));
@@ -141,7 +142,7 @@ class InsurancePolicyControllerTest {
     void createPolicy_shouldNotCreatePolicy() throws Exception {
         UUID carId=UUID.randomUUID();
         InsurancePolicyRequest insurancePolicyRequest=new InsurancePolicyRequest();
-        insurancePolicyRequest.setProvider("Allianz");
+        insurancePolicyRequest.setInsurancePackage(InsurancePackage.BASIC);
         insurancePolicyRequest.setStartDate(LocalDate.of(2028, 9, 1));
         insurancePolicyRequest.setEndDate(LocalDate.of(2027, 9, 1));
         insurancePolicyRequest.setPaidAmount(new BigDecimal("1250.50"));
