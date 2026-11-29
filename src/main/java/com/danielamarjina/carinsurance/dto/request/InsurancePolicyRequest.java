@@ -1,5 +1,6 @@
 package com.danielamarjina.carinsurance.dto.request;
 
+import com.danielamarjina.carinsurance.enums.InsurancePackage;
 import com.danielamarjina.carinsurance.validation.ValidInsurancePolicy;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.*;
@@ -16,16 +17,11 @@ import java.time.LocalDate;
 @Builder
 public class InsurancePolicyRequest {
 
-    @NotBlank(message = "Provider is required")
-    @Size(max = 100, message = "Provider cannot exceed 100 characters")
-    @Pattern(
-            regexp = "^[A-Za-z0-9]+(?: [A-Za-z0-9]+)*$",
-            message = "Provider must contain only letters and numbers separated by single spaces"
-    )
+    @NotNull(message = "Insurance package is required")
     @Schema(
-            example = "X Company"
+            example = "BASIC"
     )
-    private String provider;
+    private InsurancePackage insurancePackage;
 
     @NotNull(message = "Start Date is required")
     private LocalDate startDate;

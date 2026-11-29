@@ -1,5 +1,6 @@
 package com.danielamarjina.carinsurance.entity;
 
+import com.danielamarjina.carinsurance.enums.InsurancePackage;
 import com.danielamarjina.carinsurance.enums.InsurancePolicyStatus;
 import jakarta.persistence.*;
 import lombok.*;
@@ -24,8 +25,9 @@ public class InsurancePolicy {
     @JoinColumn(name = "car_id",nullable = false)
     private Car car;
 
-    @Column(nullable = false, length = 100)
-    private String provider;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private InsurancePackage insurancePackage;
 
     @Column(name = "start_date", nullable = false)
     private LocalDate startDate;
