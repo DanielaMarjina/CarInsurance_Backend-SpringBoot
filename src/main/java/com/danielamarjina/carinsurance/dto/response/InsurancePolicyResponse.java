@@ -1,6 +1,7 @@
 package com.danielamarjina.carinsurance.dto.response;
 
 import com.danielamarjina.carinsurance.entity.Car;
+import com.danielamarjina.carinsurance.enums.InsurancePackage;
 import com.danielamarjina.carinsurance.enums.InsurancePolicyStatus;
 import jakarta.persistence.*;
 import lombok.*;
@@ -19,7 +20,7 @@ public class InsurancePolicyResponse {
 
     private UUID carId;
 
-    private String provider;
+    private InsurancePackage insurancePackage;
 
     private LocalDate startDate;
 

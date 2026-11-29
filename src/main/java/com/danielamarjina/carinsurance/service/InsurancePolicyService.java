@@ -5,6 +5,7 @@ import com.danielamarjina.carinsurance.dto.response.InsurancePolicyIsValidRespon
 import com.danielamarjina.carinsurance.dto.response.InsurancePolicyResponse;
 import com.danielamarjina.carinsurance.entity.Car;
 import com.danielamarjina.carinsurance.entity.InsurancePolicy;
+import com.danielamarjina.carinsurance.enums.InsurancePackage;
 import com.danielamarjina.carinsurance.enums.InsurancePolicyStatus;
 import com.danielamarjina.carinsurance.exception.ActivePolicyNotFoundException;
 import com.danielamarjina.carinsurance.exception.CarNotFoundException;
@@ -36,11 +37,11 @@ public class InsurancePolicyService {
     private final CarRepository carRepository;
     private static final Logger log= LoggerFactory.getLogger(InsurancePolicyService.class);
 
-    public Page<InsurancePolicyResponse> getAllPolicies(String provider, InsurancePolicyStatus status, Pageable pageable) {
+    public Page<InsurancePolicyResponse> getAllPolicies(InsurancePackage insurancePackage, InsurancePolicyStatus status, Pageable pageable) {
         Specification<InsurancePolicy> specification = (root, query, criteriaBuilder) -> null;
 
-        if (provider != null)
-            specification = specification.and(InsurancePolicySpecification.hasProvider(provider));
+        if (insurancePackage != null)
+            specification = specification.and(InsurancePolicySpecification.hasInsurancePackage(insurancePackage));
 
         if (status != null)
             specification = specification.and(InsurancePolicySpecification.hasStatus(status));

@@ -1,6 +1,7 @@
 package com.danielamarjina.carinsurance.dto.response;
 
 import com.danielamarjina.carinsurance.enums.CarHistoryType;
+import com.danielamarjina.carinsurance.enums.InsurancePackage;
 import com.danielamarjina.carinsurance.enums.InsurancePolicyStatus;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -22,7 +23,7 @@ public class CarHistoryResponse {
     private LocalDate startDate;
     private LocalDate endDate;
 
-    private String provider;
+    private InsurancePackage insurancePackage;
 
     private BigDecimal paidAmount;
 

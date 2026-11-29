@@ -44,7 +44,7 @@ public class CarHistoryService {
                         policy.getId(),
                         policy.getStartDate(),
                         policy.getEndDate(),
-                        policy.getProvider(),
+                        policy.getInsurancePackage(),
                         policy.getPaidAmount(),
                         policy.getStatus(),
                         null,

@@ -3,6 +3,7 @@ package com.danielamarjina.carinsurance.controller;
 import com.danielamarjina.carinsurance.dto.request.InsurancePolicyRequest;
 import com.danielamarjina.carinsurance.dto.response.InsurancePolicyIsValidResponse;
 import com.danielamarjina.carinsurance.dto.response.InsurancePolicyResponse;
+import com.danielamarjina.carinsurance.enums.InsurancePackage;
 import com.danielamarjina.carinsurance.enums.InsurancePolicyStatus;
 import com.danielamarjina.carinsurance.service.InsurancePolicyService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -32,7 +33,7 @@ public class InsurancePolicyController {
     @GetMapping("/policies")
     @PreAuthorize("hasAnyRole('EMPLOYEE','ADMIN')")
     public Page<InsurancePolicyResponse> getAllPolicies(
-            @RequestParam(required = false) String provider,
+            @RequestParam(required = false)InsurancePackage insurancePackage,
             @RequestParam(required = false) InsurancePolicyStatus status,
             @ParameterObject @PageableDefault(
                     page = 0,
@@ -41,7 +42,7 @@ public class InsurancePolicyController {
                     direction = Sort.Direction.ASC
             ) Pageable pageable
             ){
-        return service.getAllPolicies(provider,status,pageable);
+        return service.getAllPolicies(insurancePackage,status,pageable);
     }
 
     @PostMapping("/cars/{carId}/policies")
